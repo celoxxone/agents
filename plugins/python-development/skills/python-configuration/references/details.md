@@ -113,7 +113,7 @@ DATABASE__HOST=db.example.com
 DATABASE__PORT=5432
 DATABASE__NAME=myapp
 DATABASE__USER=admin
-DATABASE__PASSWORD=secret
+# Set DATABASE__PASSWORD in the runtime environment from your secret manager.
 REDIS__URL=redis://redis.example.com:6379
 ```
 
