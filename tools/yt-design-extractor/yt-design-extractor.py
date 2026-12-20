@@ -97,6 +97,7 @@ def get_video_metadata(url: str) -> dict:
         "--dump-json",
         "--no-download",
         "--no-playlist",
+        "--",
         url,
     ]
     print("[*] Fetching video metadata …")
@@ -162,6 +163,7 @@ def download_video(url: str, out_dir: Path) -> Path:
         "-o",
         out_template,
         "--no-playlist",
+        "--",
         url,
     ]
     print("[*] Downloading video (720p preferred) …")
