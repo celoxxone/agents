@@ -29,6 +29,10 @@ dev = [
 [project.scripts]
 plugin-eval = "plugin_eval.cli:app"
 
+[tool.uv]
+# claude-agent-sdk pulls in mcp; stay on the patched 1.x series.
+constraint-dependencies = ["mcp>=1.30.0,<2"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
