@@ -23,3 +23,5 @@ easyocr = [
 # Dependency-only project — the script (yt-design-extractor.py) is executed via
 # `uv run yt-design-extractor.py`, not installed as a package.
 package = false
+# Keep the urllib3 version pulled in by requests above the affected advisory ranges.
+constraint-dependencies = ["urllib3>=2.8.0"]
