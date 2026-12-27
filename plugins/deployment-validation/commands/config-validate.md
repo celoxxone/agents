@@ -224,11 +224,15 @@ class EnvironmentValidator:
 
 ### 4. Configuration Testing
 
+Generate a password fixture locally for schema tests; these tests do not connect to a database.
+
 ```typescript
+import { randomUUID } from "node:crypto";
 import { describe, it, expect } from "@jest/globals";
 import { ConfigValidator } from "./config-validator";
 
 describe("Configuration Validation", () => {
+  const testPassword = randomUUID();
   let validator: ConfigValidator;
 
   beforeEach(() => {
@@ -241,7 +245,7 @@ describe("Configuration Validation", () => {
       port: 5432,
       database: "myapp",
       user: "dbuser",
-      password: "securepass123",
+      password: testPassword,
     };
 
     const result = validator.validate(config, "database");
@@ -254,7 +258,7 @@ describe("Configuration Validation", () => {
       port: 70000,
       database: "myapp",
       user: "dbuser",
-      password: "securepass123",
+      password: testPassword,
     };
 
     const result = validator.validate(config, "database");
