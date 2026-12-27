@@ -93,11 +93,16 @@ test("failed login shows error", async ({ page }) => {
 });
 ```
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:24f775dd15cbb8dc72fdb52d644f0182e5acf2604e1532a4b4ef5b1310c3b772 -->
+
 ### Pattern 2: Fixtures for Test Data
 
 ```typescript
 // fixtures/test-data.ts
 import { test as base } from "@playwright/test";
+import { randomBytes } from "node:crypto";
 
 type TestData = {
   testUser: {
@@ -115,7 +120,7 @@ export const test = base.extend<TestData>({
   testUser: async ({}, use) => {
     const user = {
       email: `test-${Date.now()}@example.com`,
-      password: "Test123!@#",
+      password: `Test1!${randomBytes(16).toString("hex")}`,
       name: "Test User",
     };
     // Setup: Create user in database
@@ -149,6 +154,8 @@ test("user can update profile", async ({ page, testUser }) => {
   await expect(page.getByText("Profile updated")).toBeVisible();
 });
 ```
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ### Pattern 3: Waiting Strategies
 
