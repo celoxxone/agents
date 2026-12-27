@@ -118,13 +118,17 @@ INTERVAL ?= 30
 ENGINE ?= tesseract
 OUTPUT ?=
 
+# Freeze the raw URL before Make exports it; the shell reads it as data.
+override URL := $(value URL)
+export URL
+
 run:
 ifndef URL
 	@echo "Error: URL is required"
 	@echo "Usage: make run URL='https://youtu.be/VIDEO_ID'"
 	@exit 1
 endif
-	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) '$(URL)' --interval '$(INTERVAL)' $(if $(OUTPUT),-o '$(OUTPUT)')
+	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) --interval '$(INTERVAL)' $(if $(OUTPUT),-o '$(OUTPUT)') -- "$$URL"
 
 run-full:
 ifndef URL
@@ -132,7 +136,7 @@ ifndef URL
 	@echo "Usage: make run-full URL='https://youtu.be/VIDEO_ID'"
 	@exit 1
 endif
-	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) '$(URL)' --full --interval '$(INTERVAL)' --ocr-engine '$(ENGINE)' $(if $(OUTPUT),-o '$(OUTPUT)')
+	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) --full --interval '$(INTERVAL)' --ocr-engine '$(ENGINE)' $(if $(OUTPUT),-o '$(OUTPUT)') -- "$$URL"
 
 run-ocr:
 ifndef URL
@@ -140,7 +144,7 @@ ifndef URL
 	@echo "Usage: make run-ocr URL='https://youtu.be/VIDEO_ID'"
 	@exit 1
 endif
-	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) '$(URL)' --ocr --interval '$(INTERVAL)' --ocr-engine '$(ENGINE)' $(if $(OUTPUT),-o '$(OUTPUT)')
+	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) --ocr --interval '$(INTERVAL)' --ocr-engine '$(ENGINE)' $(if $(OUTPUT),-o '$(OUTPUT)') -- "$$URL"
 
 run-transcript:
 ifndef URL
@@ -148,7 +152,7 @@ ifndef URL
 	@echo "Usage: make run-transcript URL='https://youtu.be/VIDEO_ID'"
 	@exit 1
 endif
-	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) '$(URL)' --transcript-only $(if $(OUTPUT),-o '$(OUTPUT)')
+	cd $(YTX_DIR) && uv run python $(YTX_SCRIPT) --transcript-only $(if $(OUTPUT),-o '$(OUTPUT)') -- "$$URL"
 
 # Cleanup
 clean:
