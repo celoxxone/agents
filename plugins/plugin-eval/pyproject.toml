@@ -33,6 +33,10 @@ plugin-eval = "plugin_eval.cli:app"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+# MCP pulls in PyJWT through the llm extra.
+constraint-dependencies = ["pyjwt>=2.15.0"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/plugin_eval"]
 
