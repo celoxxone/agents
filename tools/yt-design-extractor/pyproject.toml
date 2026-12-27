@@ -23,3 +23,5 @@ easyocr = [
 # Dependency-only project — the script (yt-design-extractor.py) is executed via
 # `uv run yt-design-extractor.py`, not installed as a package.
 package = false
+# Keep the transitive PyTorch dependency outside the affected advisory range.
+constraint-dependencies = ["fsspec>=2026.6.0"]
