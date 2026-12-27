@@ -23,3 +23,5 @@ easyocr = [
 # Dependency-only project — the script (yt-design-extractor.py) is executed via
 # `uv run yt-design-extractor.py`, not installed as a package.
 package = false
+# Keep PyTorch's transitive setuptools dependency clear of GHSA-xmj3-9gf7-h52w.
+constraint-dependencies = ["setuptools>=84.1.0"]
